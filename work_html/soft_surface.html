@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Soft Surface — Tianyu Zhang</title>
+  <style>
+    body {
+      font-family: monospace;
+      color: #111;
+      margin: 0;
+      padding: 4rem 1.5rem;
+    }
+    a { color: #111; }
+    .back {
+      position: fixed;
+      top: 1.5rem;
+      left: 1.5rem;
+      font-size: 0.8rem;
+      color: #555;
+      text-decoration: none;
+    }
+    .back:hover { color: #111; }
+    .piece {
+      max-width: 960px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    h1 {
+      font-size: 1.2rem;
+      margin: 0 0 2rem;
+    }
+    .statement {
+      max-width: 720px;
+      margin: 0 auto 4rem;
+      font-size: 0.95rem;
+      line-height: 1.8;
+      text-align: left;
+    }
+    .photo-stack img {
+      width: 50%;
+      max-width: 50%;
+      display: block;
+      margin: 0 auto 6rem;
+    }
+    .photo-stack video {
+      width: 100%;
+      max-width: 100%;
+      display: block;
+      margin: 0 auto 6rem;
+    }
+    .sketch-link { font-size: 1.05rem; margin: 0 0 1.4rem; }
+    /* desktop: match the former 110% browser zoom */
+    @media (min-width: 701px) {
+      html { zoom: 1.1; }
+    }
+  </style>
+</head>
+<body>
+  <a class="back" href="../work.html">← back to work</a>
+  <div class="piece">
+    <h1>Soft Surface</h1>
+    <p class="statement">Soft Surface is a p5.js program built from many of my own photographs, recombined and processed. While it runs, the images are randomly assembled into new effects according to my instructions. The photos hold soft memories, and the post-processing gives these casual images a layer of personal color — maybe it didn't rain that day, but I know the flowers were gone after the rain.</p>
+    <div class="photo-stack">
+      <video src="../work/soft_surface/1.mp4" autoplay loop muted playsinline preload="auto" disablepictureinpicture controlslist="nodownload noplaybackrate" style="pointer-events:none"></video>
+      <img src="../work/soft_surface/2.png" alt="Soft Surface">
+      <video src="../work/soft_surface/3.mp4" autoplay loop muted playsinline preload="auto" disablepictureinpicture controlslist="nodownload noplaybackrate" style="pointer-events:none"></video>
+      <img src="../work/soft_surface/4.png" alt="Soft Surface">
+    </div>
+    <p class="sketch-link"><a href="https://editor.p5js.org/tzhang08-tian/sketches/5rWOlRc1T" target="_blank" rel="noopener">Sketch 1 — view the p5.js sketch →</a></p>
+    <p class="sketch-link"><a href="https://editor.p5js.org/tzhang08-tian/sketches/QdeNKwxuM" target="_blank" rel="noopener">Sketch 2 — view the p5.js sketch →</a></p>
+  </div>
+  <script src="../cursor-trail.js"></script>
+</body>
+</html>

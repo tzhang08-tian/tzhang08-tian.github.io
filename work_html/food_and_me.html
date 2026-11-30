@@ -130,6 +130,21 @@
       color: #555;
       margin: 1rem 0 3rem;
     }
+    /* mobile: no breakout, show the site at its own mobile layout */
+    @media (max-width: 700px) {
+      .preview-breakout {
+        width: 100%;
+        left: 0;
+        margin-left: 0;
+      }
+      .site-preview { width: 100%; }
+      .site-preview-frame { height: 480px; }
+      .site-preview-frame iframe {
+        width: 100%;
+        height: 100%;
+        transform: none;
+      }
+    }
     /* desktop: match the former 110% browser zoom */
     @media (min-width: 701px) {
       html { zoom: 1.1; }
@@ -161,10 +176,7 @@
       <p class="statement">This led me to start wondering which foods were actually necessary. I quit most of my chip- and soda-eating habits — at first purely to save money, since two bags of chips cost about as much as a pack of ground beef. Later, looking at the shelves of snacks in the grocery store, it struck me that these were all foods dreamed up out of pure human imagination, foods that do not exist in nature. That felt genuinely science-fictional. I remembered that as a kid, most of us got more excited about sneaking a snack than about eating an actual meal, even though snacks offer almost no nutritional value to the body — excess sodium, dyes, sugar, and fat, whose real function is to satisfy the tongue and the mind. I am not condemning this. But if I follow the thought further, I realize our taste buds have essentially been domesticated by the snack industry. A chocolate candy I loved a year ago tasted, when I tried it again after half a year of deliberately avoiding snacks, like nothing but artificial flavoring and a lethal amount of sugar.</p>
       <img src="../work/food_and_me/10.jpg" alt="Food &amp; Me">
       <p class="statement">Alongside this piece I built a website about food. You upload a photo of your food, and based on its fat, carbohydrate, fiber, and vitamin C content, along with its food type, the site generates a model of that food. The model speaks to you the way a person would introduce themselves. From that model, users can generate cards with editable fonts, filters, and colors, and save them to a card library.</p>
-      <div class="duo">
-        <img src="../work/food_and_me/11.jpg" alt="Food &amp; Me">
-        <img src="../work/food_and_me/12.jpg" alt="Food &amp; Me">
-      </div>
+      <p class="statement" style="margin-top:-2rem"><a href="pocket_food.html">go to the tour just for this website →</a></p>
       <div class="preview-breakout">
         <a class="site-preview" href="https://pokefoodbyfc92.vercel.app/" target="_blank" rel="noopener">
           <div class="site-preview-frame">

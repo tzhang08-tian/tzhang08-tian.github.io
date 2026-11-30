@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pocket Food — Tianyu Zhang</title>
+  <style>
+    body {
+      font-family: monospace;
+      color: #111;
+      margin: 0;
+      padding: 4rem 1.5rem;
+    }
+    a { color: #111; }
+    .back {
+      position: fixed;
+      top: 1.5rem;
+      left: 1.5rem;
+      font-size: 0.8rem;
+      color: #555;
+      text-decoration: none;
+    }
+    .back:hover { color: #111; }
+    .piece { max-width: none; margin: 0; }
+    h1 {
+      font-size: 1.2rem;
+      margin: 0 0 1rem;
+    }
+    .meta {
+      margin-bottom: 2rem;
+      color: #555;
+      font-size: 0.8rem;
+      line-height: 1.6;
+    }
+    .meta p { margin: 0; }
+    .statement {
+      text-align: left;
+      font-size: 0.75rem;
+      line-height: 1.9;
+      letter-spacing: 0.03em;
+      color: #555;
+      margin: 0 0 2rem;
+    }
+    .photo-stack {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    .photo-stack img,
+    .photo-stack video {
+      width: 100%;
+      height: auto;
+      display: block;
+      margin: 0;
+    }
+    .site-link { font-size: 1.05rem; margin: 0; }
+    /* desktop: info fixed on the right, images scroll on the left */
+    @media (min-width: 701px) {
+      html { zoom: 1.1; }
+      body { padding: 4rem 0 4rem 5rem; }
+      .gallery { width: 30%; }
+      .info {
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: 50%;
+        height: 100vh;
+        box-sizing: border-box;
+        padding: 7rem 17rem 2rem 0;
+        overflow: hidden;
+      }
+    }
+    /* mobile: single column, info first */
+    @media (max-width: 700px) {
+      .info { margin-bottom: 2rem; }
+      .site-link { margin-bottom: 2rem; }
+    }
+  </style>
+</head>
+<body>
+  <a class="back" id="back-link" href="../work.html">← back to work</a>
+  <div class="piece">
+    <div class="gallery">
+      <div class="photo-stack">
+        <img src="../work/pocket_food/1.PNG" alt="Pocket Food">
+        <img src="../work/pocket_food/2.PNG" alt="Pocket Food">
+        <video src="../work/pocket_food/3.mp4" autoplay loop muted playsinline preload="auto" disablepictureinpicture controlslist="nodownload noplaybackrate" style="pointer-events:none"></video>
+        <img src="../work/pocket_food/4.JPG" alt="Pocket Food">
+      </div>
+    </div>
+    <div class="info">
+      <h1>Pocket Food</h1>
+      <div class="meta">
+        <p>2026</p>
+      </div>
+      <p class="statement">A net project about food. Upload a food photo and a character with visualized nutrition is created from USDA FoodData Central data, one that can even "speak" and introduce itself. You can then customize it into a food card. Born from a year of cooking for myself, it turns food into something to observe, imagine, and play with, and invites you to explore your own relationship with it.<br><br>Scan the yellow QR code on the poster to enter the website. Please open it on your phone.</p>
+      <p class="site-link"><a href="https://pokefoodbyfc92.vercel.app/" target="_blank" rel="noopener">visit the website →</a></p>
+    </div>
+  </div>
+  <script src="../cursor-trail.js"></script>
+</body>
+</html>

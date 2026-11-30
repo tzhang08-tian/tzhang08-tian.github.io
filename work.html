@@ -64,6 +64,11 @@
       cursor: pointer;
       text-decoration: underline;
     }
+    .work-count {
+      font-family: monospace;
+      font-size: 0.75rem;
+      color: #999;
+    }
     .sub-filters button.active {
       color: #111;
       font-weight: bold;
@@ -92,14 +97,34 @@
       margin-bottom: 0.8rem;
     }
     .gallery {
-      column-width: 260px;
-      column-gap: 3rem;
+      display: flex;
+      gap: 3rem;
+      align-items: flex-start;
+    }
+    .gallery .col {
+      flex: 1;
+      min-width: 0;
     }
     .gallery figure {
       margin: 0 0 2rem;
       break-inside: avoid;
       cursor: pointer;
     }
+    .gallery figure.soon { cursor: default; position: relative; }
+    .soon-overlay {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(120, 120, 120, 0.8);
+      color: #fff;
+      font-family: monospace;
+      font-size: 0.9rem;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .gallery figure.soon:hover .soon-overlay { opacity: 1; }
     .gallery img {
       width: 100%;
       display: block;
@@ -149,21 +174,25 @@
     // add a "link" field to send clicks to a dedicated project page instead of the lightbox
     const works = [
       { src: 'work/monitoring_a_coral/1.JPG', year: '2026', category: 'sculpture', link: 'work_html/monitor_a_coral.html' },
-      { src: 'work/warm_alter/1.png', year: '2024', category: 'sculpture', link: 'work_html/warm_alter.html' },
-      { src: 'work/pi_xiu/1.png', year: '2025', category: 'sculpture', link: 'work_html/pi_xiu.html' },
+      { src: 'work/monster/3.png', year: '2025', category: 'modeling', link: 'work_html/monster.html' },
       { src: 'work/sign/1.png', year: '2026', category: 'printmaking', link: 'work_html/sign.html' },
       { src: 'work/all_the_love_make_up_me/1.png', year: '2025', category: 'sculpture', link: 'work_html/all_the_love_make_up_me.html' },
-      { src: 'work/blindfield/1.png', year: '2023', category: 'sculpture', link: 'work_html/blindfield.html' },
-      { src: 'work/monster/3.png', year: '2025', category: 'modeling', link: 'work_html/monster.html' },
       { src: 'work/i_love_you_monster/1.png', year: '2025', category: 'printmaking', link: 'work_html/i_love_you_monster.html' },
       { src: 'work/depress_chocolate/1.png', year: '2025', category: 'printmaking', link: 'work_html/depress_chocolate.html' },
       { src: 'work/mu_xiu_yu_lin/2.png', year: '2025', category: 'modeling', link: 'work_html/mu_xiu_yu_lin.html' },
       { src: 'work/balcony_is_not_your_whole_world/2.jpg', year: '2025', category: 'painting', link: 'work_html/balcony_is_not_your_whole_world.html' },
+      { src: 'work/pocket_food/4.JPG', year: '2026', category: 'netart', link: 'work_html/pocket_food.html' },
+      { src: 'work/nightmare_interlude/1.png', year: '2026', category: 'game', link: 'work_html/nightmare_interlude.html' },
       { src: 'work/soft_surface/2.png', year: '2025', category: 'netart', link: 'work_html/soft_surface.html' },
       { src: 'work/food_and_me/6.jpg', year: '2026', category: ['sculpture', 'netart'], link: 'work_html/food_and_me.html' },
       { src: 'work/SURF_paver/1.png', year: '2026', category: 'product', link: 'https://surf2026-tianyu.vercel.app/' },
       { src: 'work/guide_to_become_a_robot/1.png', year: '2025', category: 'video', link: 'https://www.youtube.com/watch?v=nT26NbqEz2g' },
       { src: 'work/jungle/2.jpg', year: '2023', category: 'product', link: 'work_html/jungle.html' },
+      { src: 'work/warm_alter/1.png', year: '2024', category: 'sculpture', link: 'work_html/warm_alter.html' },
+      { src: 'work/pi_xiu/1.png', year: '2025', category: 'sculpture', link: 'work_html/pi_xiu.html' },
+      { src: 'work/coming%20soon/1.jpg', year: '2026', category: 'sculpture', soon: true },
+      { src: 'work/coming%20soon/2.jpg', year: '2026', category: 'sculpture', soon: true },
+      { src: 'work/blindfield/1.png', year: '2023', category: 'sculpture', link: 'work_html/blindfield.html' },
     ];
 
     const years = ['2026', '2025', '2024', '2023'];
@@ -191,7 +220,16 @@
         gallery.innerHTML = '<p class="empty">more work coming soon</p>';
         return gallery;
       }
-      items.forEach(w => {
+      // fill left-to-right, row by row (the first row is items 1, 2, 3 ...)
+      const nCols = Math.max(1, Math.floor((groupsEl.clientWidth + 48) / (260 + 48)));
+      const cols = [];
+      for (let c = 0; c < nCols; c++) {
+        const col = document.createElement('div');
+        col.className = 'col';
+        gallery.appendChild(col);
+        cols.push(col);
+      }
+      items.forEach((w, idx) => {
         const figure = document.createElement('figure');
         const img = document.createElement('img');
         img.src = w.src;
@@ -202,7 +240,15 @@
           caption.textContent = w.caption;
           figure.appendChild(caption);
         }
+        if (w.soon) {
+          figure.classList.add('soon');
+          const overlay = document.createElement('div');
+          overlay.className = 'soon-overlay';
+          overlay.textContent = 'Coming Soon';
+          figure.appendChild(overlay);
+        }
         figure.addEventListener('click', () => {
+          if (w.soon) return;
           if (w.link) {
             window.location.href = w.link;
           } else {
@@ -210,7 +256,7 @@
             lightbox.style.display = 'flex';
           }
         });
-        gallery.appendChild(figure);
+        cols[idx % nCols].appendChild(figure);
       });
       return gallery;
     }
@@ -226,6 +272,12 @@
 
     function renderSubFilters() {
       subFiltersEl.innerHTML = '';
+      if (currentMode === 'all') {
+        const count = document.createElement('span');
+        count.className = 'work-count';
+        count.textContent = works.length + (works.length === 1 ? ' work' : ' works');
+        subFiltersEl.appendChild(count);
+      }
       currentDefs().forEach(def => {
         const btn = document.createElement('button');
         btn.textContent = def.label;
@@ -272,6 +324,12 @@
 
     renderSubFilters();
     renderSelectedGallery();
+
+    let lastCols = Math.max(1, Math.floor((groupsEl.clientWidth + 48) / (260 + 48)));
+    window.addEventListener('resize', () => {
+      const n = Math.max(1, Math.floor((groupsEl.clientWidth + 48) / (260 + 48)));
+      if (n !== lastCols) { lastCols = n; renderSelectedGallery(); }
+    });
   </script>
   <script src="cursor-trail.js"></script>
 </body>
